@@ -87,6 +87,10 @@
 
   /* ---- Live GitHub projects ---- */
   var PINNED = ['clinic-file-search', 'getwise-website'];
+  var EXCLUDED = ['nahom-portfolio']; // this site's own repo — too meta to list itself
+  function isExcluded(repo) {
+    return EXCLUDED.indexOf(String(repo && repo.name || '').toLowerCase()) !== -1;
+  }
   var FALLBACK = [
     {
       name: 'clinic-file-search',
@@ -184,8 +188,8 @@
       })
       .then(function (repos) {
         if (!Array.isArray(repos) || !repos.length) throw new Error('No repos');
-        var own = repos.filter(function (r) { return !r.fork; });
-        var list = own.length ? own : repos;
+        var own = repos.filter(function (r) { return !r.fork && !isExcluded(r); });
+        var list = own.length ? own : repos.filter(function (r) { return !isExcluded(r); });
         // Featured first (in PINNED order), then the rest by most recent update
         var featured = PINNED
           .map(function (name) { return list.filter(function (r) { return r.name === name; })[0]; })
@@ -194,7 +198,8 @@
         renderRepos(featured.concat(rest).slice(0, 8));
       })
       .catch(function () {
-        renderRepos(FALLBACK, 'Live GitHub list unavailable right now — showing featured projects.');
+        renderRepos(FALLBACK.filter(function (r) { return !isExcluded(r); }),
+          'Live GitHub list unavailable right now — showing featured projects.');
       });
   }
   loadRepos();
