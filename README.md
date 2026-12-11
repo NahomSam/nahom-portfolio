@@ -21,3 +21,8 @@ Personal portfolio for Nahom Samuel Tadesse, targeting remote SDR and marketing 
 - LinkedIn: https://www.linkedin.com/in/nahom-tadesse99
 - GitHub: https://github.com/NahomSam
 - GetWise Tutoring: https://getwisetutors.com
+
+
+## CV download
+
+The Download CV button links to `/Nahom-Tadesse-CV.pdf`. The PDF is binary, so it must be uploaded to the repo root via the GitHub web UI (Add file → Upload files) rather than the text-only snapshot push. Local copy: `Nahom-Tadesse-CV.pdf` in this folder.
