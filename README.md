@@ -2,6 +2,8 @@
 
 Personal portfolio for Nahom Samuel Tadesse, targeting remote SDR and marketing associate roles. Plain static site: no build step, no framework.
 
+Live at https://nahom.getwisetutors.com
+
 | File | Purpose |
 | --- | --- |
 | `index.html` | Whole page: hero, proof strip, about, case studies, experience, project, live GitHub projects, skills, contact |
