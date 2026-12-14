@@ -8,7 +8,7 @@ Live at https://nahom.getwisetutors.com
 | --- | --- |
 | `index.html` | Whole page: hero, proof strip, about, case studies, experience, project, live GitHub projects, skills, contact |
 | `styles.css` | Styling + animations: hero entrance, scroll-reveal, hover micro-interactions (responsive, accessible, reduced-motion aware) |
-| `script.js` | Scroll-reveal, animated proof counters, header shadow/hero parallax, and live GitHub repo cards fetched from the GitHub API (featured: clinic-file-search, getwise-website; static fallback if the API is unavailable/rate-limited). Site content works without JS |
+| `script.js` | Scroll-reveal, animated proof counters, header shadow/hero parallax, and live GitHub repo cards fetched from the GitHub API (featured: Weg-School-System, Clinic-File-Search, GetWise-website — card titles open the live sites (weg/clinic/getwisetutors.com), GitHub is the secondary link; static fallback if the API is unavailable/rate-limited). Site content works without JS |
 
 ## Deploy (Cloudflare Workers static assets, free)
 

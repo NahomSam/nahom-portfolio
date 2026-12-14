@@ -86,21 +86,36 @@
   }
 
   /* ---- Live GitHub projects ---- */
-  var PINNED = ['clinic-file-search', 'getwise-website'];
+  var PINNED = ['Weg-School-System', 'Clinic-File-Search', 'GetWise-website'];
+  /* Primary click opens the live product; GitHub stays as a secondary link. */
+  var LIVE_URLS = {
+    'weg-school-system': 'https://weg.getwisetutors.com',
+    'clinic-file-search': 'https://clinic.getwisetutors.com',
+    'getwise-website': 'https://getwisetutors.com'
+  };
+  function liveUrl(repo) {
+    return LIVE_URLS[String(repo && repo.name || '').toLowerCase()] || null;
+  }
   var EXCLUDED = ['nahom-portfolio']; // this site's own repo — too meta to list itself
   function isExcluded(repo) {
     return EXCLUDED.indexOf(String(repo && repo.name || '').toLowerCase()) !== -1;
   }
   var FALLBACK = [
     {
-      name: 'clinic-file-search',
-      html_url: 'https://github.com/NahomSam/clinic-file-search',
+      name: 'Weg-School-System',
+      html_url: 'https://github.com/NahomSam/Weg-School-System',
+      description: 'Weg School System — admissions, attendance, fees and parent communication for Ethiopian schools.',
+      language: 'HTML', stargazers_count: 0, forks_count: 0, updated_at: null
+    },
+    {
+      name: 'Clinic-File-Search',
+      html_url: 'https://github.com/NahomSam/Clinic-File-Search',
       description: 'Find any paper patient file in seconds: photo, on-device OCR (Amharic/English), search by name. Free and open source for small clinics.',
       language: 'HTML', stargazers_count: 0, forks_count: 0, updated_at: null
     },
     {
-      name: 'getwise-website',
-      html_url: 'https://github.com/NahomSam/getwise-website',
+      name: 'GetWise-website',
+      html_url: 'https://github.com/NahomSam/GetWise-website',
       description: 'Source for getwisetutors.com — affordable one-to-one online tutoring in Math, English and Coding for students from kindergarten to senior year.',
       language: 'HTML', stargazers_count: 0, forks_count: 0, updated_at: null
     }
@@ -139,10 +154,17 @@
     meta += '<span>' + forkSvg + (repo.forks_count || 0) + '</span>';
     var updated = timeAgo(repo.updated_at);
     if (updated) meta += '<span>' + esc(updated) + '</span>';
+    var live = liveUrl(repo);
+    var primary = live || repo.html_url;
+    var secondary = live
+      ? '<p class="repo-links"><a href="' + esc(live) + '">Live site \u2197</a> \u00b7 ' +
+        '<a href="' + esc(repo.html_url) + '">GitHub</a></p>'
+      : '';
     return '<article class="repo-card">' +
-      '<h3><a href="' + esc(repo.html_url) + '">' + esc(repo.name) + '</a>' +
+      '<h3><a href="' + esc(primary) + '">' + esc(repo.name) + '</a>' +
       (pinned ? '<span class="pin">Featured</span>' : '') + '</h3>' +
       '<p>' + esc(repo.description || 'No description yet.') + '</p>' +
+      secondary +
       '<div class="repo-meta">' + meta + '</div></article>';
   }
   function renderRepos(repos, note) {
