@@ -1,0 +1,21 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials*
+*secret*
+
+# Dependencies / OS
+node_modules/
+.DS_Store
+*.log
+
+# Local data / backups — may contain student or patient data
+*.bak
+*backup*.json
+*backup*.csv
+*export*.json
+*export*.csv
+local-data/
