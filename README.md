@@ -2,7 +2,7 @@
 
 Personal portfolio for Nahom Samuel Tadesse, targeting remote SDR and marketing associate roles. Plain static site: no build step, no framework.
 
-Live at https://nahom.getwisetutors.com
+Live at https://nahom.getwisetutor.com
 
 | File | Purpose |
 | --- | --- |
@@ -14,7 +14,7 @@ Live at https://nahom.getwisetutors.com
 
 1. Create a GitHub repo (e.g. `nahom-portfolio`), upload these files.
 2. Cloudflare → Workers & Pages → Create → connect the repo → deploy (no build command).
-3. Worker → Domains → Add Domain → `nahom.getwisetutors.com`.
+3. Worker → Domains → Add Domain → `nahom.getwisetutor.com`.
 4. Every push to the repo auto-deploys.
 
 ## Contact
@@ -22,7 +22,7 @@ Live at https://nahom.getwisetutors.com
 - Email: nahomackermann@gmail.com
 - LinkedIn: https://www.linkedin.com/in/nahom-tadesse99
 - GitHub: https://github.com/NahomSam
-- GetWise Tutoring: https://getwisetutors.com
+- GetWise Tutoring: https://getwisetutor.com
 
 
 ## CV download
